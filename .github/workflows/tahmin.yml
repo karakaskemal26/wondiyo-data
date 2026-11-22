@@ -31,6 +31,7 @@ on:
           - liste     # yalnizca bugunun listesi (yeniden), arsive eklenir
           - surpriz   # yalnizca bugunun surprizleri (6+ gol, IY/MS)
           - iy-test   # IY 1.5 Ust kanalina (@ilkyarigol) test mesaji
+          - iy-liste  # IY 1.5 Ust kanalina bugunun listesi
       gun:
         description: "Tarama gunu GG.AA.YYYY (yalnizca tarama kendini yeniden tetiklediginde)"
         required: false
@@ -43,7 +44,7 @@ permissions:
 
 jobs:
   oncesi:
-    if: github.event_name == 'schedule' || inputs.hangisi == 'oncesi' || inputs.hangisi == 'eksik' || inputs.hangisi == 'gunluk' || inputs.hangisi == 'kupon' || inputs.hangisi == 'liste' || inputs.hangisi == 'surpriz' || inputs.hangisi == 'iy-test'
+    if: github.event_name == 'schedule' || inputs.hangisi == 'oncesi' || inputs.hangisi == 'eksik' || inputs.hangisi == 'gunluk' || inputs.hangisi == 'kupon' || inputs.hangisi == 'liste' || inputs.hangisi == 'surpriz' || inputs.hangisi == 'iy-test' || inputs.hangisi == 'iy-liste'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -103,6 +104,7 @@ jobs:
           SADECE_LISTE: ${{ inputs.hangisi == 'liste' && '1' || '0' }}
           SADECE_SURPRIZ: ${{ inputs.hangisi == 'surpriz' && '1' || '0' }}
           IY_TEST: ${{ inputs.hangisi == 'iy-test' && '1' || '0' }}
+          IY_LISTE: ${{ inputs.hangisi == 'iy-liste' && '1' || '0' }}
           IYGOL_BOT_TOKEN: ${{ secrets.IYGOL_BOT_TOKEN }}
         run: python otomasyon/tahmin_oncesi.py
 

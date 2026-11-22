@@ -379,7 +379,7 @@ def canli_ozet(gun, toplam=None):
     return satirlar + detay, k
 
 
-def bugunu_arsivle(gun, t, k_kupon, sur=None):
+def bugunu_arsivle(gun, t, k_kupon, sur=None, iy_liste=False):
     """Gonderilen listeyi arsive yazar; ayni gun tekrar basilirsa birlestirir."""
     k = canli_tarama.Kayit(gun, "oncesi")
     k.oku()
@@ -396,6 +396,8 @@ def bugunu_arsivle(gun, t, k_kupon, sur=None):
             {"maclar": k_kupon["maclar"], "toplam": k_kupon["toplam"]} if k_kupon else None),
         # ilk gonderilen surprizler gecerli
         "surpriz": eski.get("surpriz") or sur,
+        # @ilkyarigol kanalina gunun listesi gitti mi (bir kez gider)
+        "iy_liste_gonderildi": bool(eski.get("iy_liste_gonderildi") or iy_liste),
         "sonuclandi": False,
     }
     k.yaz()
@@ -516,6 +518,20 @@ def main():
 
     if os.environ.get("IY_TEST") == "1":
         return iy_kanal.test()
+    if os.environ.get("IY_LISTE") == "1":
+        # Elle: bugunun baslamamis IY 1.5 Ust listesini kanala gonder
+        g = dt.date.today()
+        ak = canli_tarama.Kayit(g, "oncesi")
+        ak.oku()
+        tt = tercihler(g) or {"ust35": []}
+        if not iy_kanal.liste(g, tt["ust35"]):
+            print("Gonderilecek IY 1.5 Ust maci yok.")
+            return 0
+        if "ust25" in ak.veri:
+            ak.veri["iy_liste_gonderildi"] = True
+            ak.yaz()
+        print("OK: IY listesi gonderildi.")
+        return 0
 
     gun = dt.date.today()
     t = tercihler(gun)
@@ -671,11 +687,21 @@ def main():
         tg.chat_adaylari(token)
         return 1
 
-    # @ilkyarigol kanali: dunun IY 1.5 Ust sonuc raporu (bir kez)
+    # @ilkyarigol kanali: dunun IY 1.5 Ust sonuc raporu (bir kez), ardindan
+    # bugunun IY 1.5 Ust listesi (bir kez; maç oncesi arsivinde isaretlenir)
     try:
         iy_kanal.rapor(dun, _skorlar)
     except Exception as e:
         print(f"UYARI: IY kanali raporu gonderilemedi: {e}", flush=True)
+    iy_liste_gitti = False
+    if not sadece_eksik:
+        try:
+            ak0 = canli_tarama.Kayit(gun, "oncesi")
+            ak0.oku()
+            if not ak0.veri.get("iy_liste_gonderildi"):
+                iy_liste_gitti = iy_kanal.liste(gun, t["ust35"])
+        except Exception as e:
+            print(f"UYARI: IY kanali listesi gonderilemedi: {e}", flush=True)
 
     # 3) Yarin sonuclandirilabilsin diye arsivle
     try:
@@ -686,7 +712,7 @@ def main():
                 ak.veri["kupon"] = {"maclar": k["maclar"], "toplam": k["toplam"]}
                 ak.yaz()
         else:
-            bugunu_arsivle(gun, t, k if (k and k.get("maclar")) else None, sur)
+            bugunu_arsivle(gun, t, k if (k and k.get("maclar")) else None, sur, iy_liste_gitti)
     except Exception as e:
         print(f"UYARI: arsivlenemedi: {e}", flush=True)
     print("OK: tercihler gonderildi.")

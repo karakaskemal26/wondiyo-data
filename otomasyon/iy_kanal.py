@@ -5,6 +5,7 @@ taramada (canli_tarama.py, Tarayici.hatirlat / liste_isle) yapilir.
 Bu modul:
   rapor(gun)  -- dunun kanalda duyurulan IY 1.5 Ust maclarinin sonuclari
                  (her sabah, mac oncesi akisinda bir kez)
+  liste(gun, maclar) -- sabah raporundan sonra bugunun IY 1.5 Ust listesi
   test()      -- bugunun siradaki IY 1.5 Ust maclarini 'test' ibaresiyle
                  hemen gonderir (kayda yazmaz; gercek hatirlatma yine gider)
 """
@@ -78,6 +79,25 @@ def rapor(gun, skorlar_fn):
     kayit.veri["iy_rapor_gonderildi"] = True
     kayit.yaz()
     print(f"[iy-kanal] rapor gonderildi: {tutan}/{biten}", flush=True)
+    return True
+
+
+def liste(gun, maclar):
+    """Bugunun (baslamamis) IY 1.5 Ust maclari. Gonderildiyse True."""
+    token = _anahtar()
+    if not token or not maclar:
+        return False
+    satirlar = ["<b>\U0001f4cb BUG\u00dcN\u00dcN MA\u00c7LARI</b>",
+                f"<i>{tg.kacir(tr_isim.tarih(f'{gun:%d.%m.%Y}'))}</i>", "",
+                "\U0001f3af <b>\u0130LK YARI 1.5 \u00dcST</b>"]
+    for m in sorted(maclar, key=lambda m: m["saat"]):
+        _, lig = tr_isim.lig(m.get("lig", ""))
+        satirlar.append(f"<code>{m['saat']}</code>  {tg.kacir(tr_isim.takim(m['ev']))} \u2013 "
+                        f"{tg.kacir(tr_isim.takim(m['dep']))}")
+    satirlar += ["", "<i>\u23f0 Her ma\u00e7tan 5 dakika \u00f6nce hat\u0131rlatma gelecek.</i>"]
+    for parca in tg.parcala(satirlar):
+        tg.gonder(token, _kanal(), parca)
+    print(f"[iy-kanal] gunun listesi gonderildi ({len(maclar)} mac)", flush=True)
     return True
 
 
