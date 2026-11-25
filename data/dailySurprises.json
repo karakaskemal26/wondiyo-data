@@ -1,62 +1,42 @@
 [
   {
-    "event_id": "IwLRFXn2",
-    "home_team": "Vaasa PS",
-    "away_team": "HJK Helsinki",
-    "league": "FINNLAND Veikkausliiga - Championship Gruppe",
-    "saat": "19:00",
+    "event_id": 16938840,
+    "home_team": "C. Brugge U19",
+    "away_team": "Liverpool U19",
+    "league": "",
+    "saat": "17:00",
     "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 7.0,
-    "tarih": "02.11.2026"
+    "ms_5_5_ust": 2.61,
+    "tarih": "25.11.2026"
   },
   {
-    "event_id": "rTKFxlnf",
-    "home_team": "Hapoel Ramat Gan",
-    "away_team": "Maccabi Tel Aviv",
-    "league": "ISRAEL Ligat ha'Al",
-    "saat": "21:00",
+    "event_id": 16938779,
+    "home_team": "Inter U19",
+    "away_team": "Stuttgart U19",
+    "league": "",
+    "saat": "17:00",
     "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 5.0,
-    "tarih": "02.11.2026"
+    "ms_5_5_ust": 1.92,
+    "tarih": "25.11.2026"
   },
   {
-    "event_id": "2sT0wrZp",
-    "home_team": "Heracles Almelo",
-    "away_team": "Oss",
-    "league": "NIEDERLANDE Eerste Divisie",
-    "saat": "22:00",
+    "event_id": 16938840,
+    "home_team": "Club Brugge",
+    "away_team": "Liverpool",
+    "league": "",
+    "saat": "23:00",
     "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 4.5,
-    "tarih": "02.11.2026"
+    "ms_5_5_ust": 4.32,
+    "tarih": "25.11.2026"
   },
   {
-    "event_id": "KKbSDOAc",
-    "home_team": "Jong PSV Eindhoven",
-    "away_team": "NAC Breda",
-    "league": "NIEDERLANDE Eerste Divisie",
-    "saat": "22:00",
+    "event_id": 16938779,
+    "home_team": "Inter",
+    "away_team": "Stuttgart",
+    "league": "",
+    "saat": "23:00",
     "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 6.0,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "buLL6lMF",
-    "home_team": "Atalanta Bergamo",
-    "away_team": "Parma Calcio",
-    "league": "ITALIEN Serie A",
-    "saat": "22:45",
-    "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 8.0,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "KOzUWQ7T",
-    "home_team": "Sporting Cristal",
-    "away_team": "FC Cajamarca",
-    "league": "PERU Liga 1 - Clausura",
-    "saat": "23:30",
-    "kategori": "MS 5.5 Üst",
-    "ms_5_5_ust": 5.5,
-    "tarih": "02.11.2026"
+    "ms_5_5_ust": 4.05,
+    "tarih": "25.11.2026"
   }
 ]

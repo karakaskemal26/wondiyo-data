@@ -1,92 +1,42 @@
 [
   {
-    "event_id": "pQMJHgIk",
-    "home_team": "Inter Turku",
-    "away_team": "IF Gnistan",
-    "league": "FINNLAND Veikkausliiga - Championship Gruppe",
+    "event_id": 16938840,
+    "home_team": "Club Brugge",
+    "away_team": "Liverpool",
+    "league": "",
+    "saat": "23:00",
+    "kategori": "2.5 Üst",
+    "2_5_ust": 1.17,
+    "tarih": "25.11.2026"
+  },
+  {
+    "event_id": 16938990,
+    "home_team": "Lille",
+    "away_team": "Bayern Münih",
+    "league": "",
+    "saat": "23:00",
+    "kategori": "2.5 Üst",
+    "2_5_ust": 1.54,
+    "tarih": "25.11.2026"
+  },
+  {
+    "event_id": 16864053,
+    "home_team": "Al Jazira",
+    "away_team": "GOL Gohar",
+    "league": "",
     "saat": "19:00",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.57,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "IwLRFXn2",
-    "home_team": "Vaasa PS",
-    "away_team": "HJK Helsinki",
-    "league": "FINNLAND Veikkausliiga - Championship Gruppe",
-    "saat": "19:00",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.48,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "hxVpVtCD",
-    "home_team": "Sønderjyske",
-    "away_team": "FC Kopenhagen",
-    "league": "DÄNEMARK Superliga",
-    "saat": "21:00",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.57,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "StWLeueC",
-    "home_team": "Preston North End U21",
-    "away_team": "Fleetwood Town U21",
-    "league": "ENGLAND Premier League Cup",
-    "saat": "22:00",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.5,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "KKbSDOAc",
-    "home_team": "Jong PSV Eindhoven",
-    "away_team": "NAC Breda",
-    "league": "NIEDERLANDE Eerste Divisie",
-    "saat": "22:00",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.4,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "buLL6lMF",
-    "home_team": "Atalanta Bergamo",
-    "away_team": "Parma Calcio",
-    "league": "ITALIEN Serie A",
-    "saat": "22:45",
-    "kategori": "2.5 Üst",
-    "2_5_ust": 1.57,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "rTKFxlnf",
-    "home_team": "Hapoel Ramat Gan",
-    "away_team": "Maccabi Tel Aviv",
-    "league": "ISRAEL Ligat ha'Al",
-    "saat": "21:00",
     "kategori": "3.5 Üst",
-    "3_5_ust": 1.83,
-    "tarih": "02.11.2026"
+    "3_5_ust": 2.36,
+    "tarih": "25.11.2026"
   },
   {
-    "event_id": "2sT0wrZp",
-    "home_team": "Heracles Almelo",
-    "away_team": "Oss",
-    "league": "NIEDERLANDE Eerste Divisie",
-    "saat": "22:00",
+    "event_id": 16938779,
+    "home_team": "Inter",
+    "away_team": "Stuttgart",
+    "league": "",
+    "saat": "23:00",
     "kategori": "3.5 Üst",
-    "3_5_ust": 1.73,
-    "tarih": "02.11.2026"
-  },
-  {
-    "event_id": "KOzUWQ7T",
-    "home_team": "Sporting Cristal",
-    "away_team": "FC Cajamarca",
-    "league": "PERU Liga 1 - Clausura",
-    "saat": "23:30",
-    "kategori": "3.5 Üst",
-    "3_5_ust": 1.93,
-    "tarih": "02.11.2026"
+    "3_5_ust": 1.55,
+    "tarih": "25.11.2026"
   }
 ]
