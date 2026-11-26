@@ -41,7 +41,7 @@ Script her çalıştığında:
 gunlukmaclar.json
       │
       ▼ git push
-GitHub (camelbox27-lab/oddsy-data)
+GitHub (karakaskemal26/wondiyo-data)
       │
       ▼ fetch
 YapayZeka menüsü (raw.githubusercontent.com)

@@ -12,8 +12,8 @@ KULLANIM:
   2. CALISTIR.bat'a çift tıkla  VEYA  cmd'de: python excel_to_json.py
   3. Site her gün otomatik o günün verisini gösterir
 
-GITHUB REPO: camelbox27-lab/oddsy-data
-Site URL   : https://raw.githubusercontent.com/camelbox27-lab/oddsy-data/main/bet365/gunlukmaclar.json
+GITHUB REPO: karakaskemal26/wondiyo-data
+Site URL   : https://raw.githubusercontent.com/karakaskemal26/wondiyo-data/main/bet365/gunlukmaclar.json
 """
 
 import os

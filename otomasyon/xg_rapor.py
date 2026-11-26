@@ -9,7 +9,7 @@ import json
 import sys
 import urllib.request
 
-HAM = "https://raw.githubusercontent.com/camelbox27-lab/oddsy-data/canli-kayit/kayit/{}.json"
+HAM = "https://raw.githubusercontent.com/karakaskemal26/wondiyo-data/canli-kayit/kayit/{}.json"
 R4 = {(2, 1), (1, 2), (3, 0), (0, 3)}
 
 

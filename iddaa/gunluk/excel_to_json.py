@@ -6,7 +6,7 @@ KULLANIM:
   2. CALISTIR.bat'a çift tıkla
   3. JSON otomatik oluşturulur ve GitHub'a push edilir
 
-GITHUB: camelbox27-lab/oddsy-data
+GITHUB: karakaskemal26/wondiyo-data
 JSON PATH: iddaa/gunluk/gunlukmaclar.json
 """
 

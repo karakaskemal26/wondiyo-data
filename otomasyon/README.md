@@ -40,7 +40,7 @@ calisir. Birlestirmeden butonlar "Akis bulunamadi" hatasi verir.
 
 **3) Sayfayi yayina al**
 Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)`.
-Sayfa adresi: `https://camelbox27-lab.github.io/oddsy-data/tetikle/`
+Sayfa adresi: `https://karakaskemal26.github.io/wondiyo-data/tetikle/`
 
 **4) Telefona ekle (Android)**
 Chrome'da yukaridaki adresi ac → ⋮ menu → **Ana ekrana ekle**.
