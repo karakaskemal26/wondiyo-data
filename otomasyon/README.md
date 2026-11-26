@@ -65,7 +65,7 @@ kapatsan da calisma sunucuda devam eder.
 
 ## kaynak/ klasoru hakkinda
 
-`kaynak/` icindekiler `camelbox27-lab/mac-programlar` reposundan kopyalandi:
+`kaynak/` icindekiler `karakaskemal26/wondiyo-mac-programlar` reposundan kopyalandi:
 
 | Dosya | Kaynak |
 |---|---|
