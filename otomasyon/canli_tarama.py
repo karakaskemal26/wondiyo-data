@@ -8,10 +8,17 @@ kodu Flashscore'un kodu.
 KURALLAR (hepsi ayni maca ayri ayri uygulanabilir). Oran sarti YALNIZCA
 kural 1'de var; 2-3-4 orandan bagimsiz, butun maclara uygulanir.
   1) İY 0.5 Üst  -- beraberlik orani TAM OLARAK 3.50 4.00 4.10 4.33 4.50
-                    4.75 olan maclarda, 2-3. dakikada, skor 0-0 iken.
-                    Gol olmadigi surece 25. dakikaya kadar gonderilebilir
-                    (tarama gec baslarsa); 25'ten sonra gonderilmez.
-  2) İY 1.5 Üst  -- ilk 5 dakikada gol olmussa (skor tek gol iken).
+                    4.75 olan maclarda, 20. dakikada skor hala 0-0 ise
+                    (erken gonderimde oran cok dusuk). 20'den once gol
+                    olduysa mac pas gecilir. Gondermeden once mac ozetinden
+                    golun atilmadigi dogrulanir. Tarama gec baslarsa 25.
+                    dakikaya kadar gonderilebilir; 25'ten sonra gonderilmez.
+  2) İY 1.5 Üst  -- ilk 5 dakikada gol olmussa; hemen degil, 20. dakikada
+                    skor hala tek golse gonderilir (erken gonderimde oran
+                    1.15-1.20 oluyor). 20'den once 2. gol gelirse gonderilmez.
+                    Gondermeden once mac ozetinden 2. golun atilmadigi
+                    dogrulanir (skor akisi birkac dakika gec guncellenebiliyor:
+                    20.11 Darmstadt-Heidenheim, gol 22', tahmin 25'te gitti).
                     60 sn'lik yoklama araligi icin 6. dakikaya kadar
                     gorulen gol sayilir.
   3) İY 2.5 Üst  -- ilk 20 dakikada 2 gol olmussa (skor iki gol iken).
@@ -63,6 +70,7 @@ import base64
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -83,8 +91,10 @@ BERABERLIK = [3.50, 4.00, 4.10, 4.33, 4.50, 4.75]
 
 from ligler import lig_uygun     # noqa: E402,F401  (canli + mac oncesi ortak)
 
-R1_BAS, R1_SON = 2, 25       # İY 0.5 Üst gonderim penceresi (dk)
-R2_SON = 6                   # ilk gol en gec bu dakikada gorulmus olmali
+R1_BAS, R1_SON = 20, 25      # İY 0.5 Üst gonderim penceresi (dk)
+R2_BEKLE = 20                # kural 2 tahmini en erken bu dakikada (hala tek golse) gider
+R2_SON = 5                   # ilk gol en gec bu dakikada ATILMIS olmali (gercek dakika;
+                             # tarama golu sonradan, ornegin 20'de gorse de tahmin gider)
 R3_SON = 21                  # ikinci gol en gec bu dakikada
 R4_SKORLAR = {(2, 1), (1, 2), (3, 0), (0, 3)}
 R4_SON = 60                  # MS 4.5 Üst en gec bu dakikada gonderilir
@@ -265,6 +275,30 @@ def iy_skoru(m, f):
     return ag - _int(m.get("BC")), ah - _int(m.get("BD"))
 
 
+GOL_OLAYLARI = {"Tor", "Eigentor", "Elfmeter"}
+
+
+def ilk_yari_gol_dakikalari(kaynak, kod):
+    """Flashscore mac ozetinden (df_sui) ilk yari gollerinin dakikalari, sirali.
+    Kayit ornegi: III÷..¬IA÷2¬IB÷5'¬...¬IK÷Tor  (IB dakika, IK olay turu;
+    bir kayitta asist gibi ikinci bir IK olabilir, ilki asil olaydir)."""
+    r = kaynak._get(f"{fk.FEED}df_sui_1_{kod}")
+    bolum, dakikalar = None, []
+    for kayit in r.text.split("\u00ac~"):
+        alanlar = [a.split("\u00f7", 1) for a in kayit.split("\u00ac") if "\u00f7" in a]
+        ilk = {}
+        for k, v in alanlar:
+            ilk.setdefault(k, v)
+        if "AC" in ilk:
+            bolum = ilk["AC"]
+        if bolum != "1. H\u00e4lfte" or ilk.get("IK") not in GOL_OLAYLARI:
+            continue
+        m = re.match(r"\s*(\d+)", ilk.get("IB", ""))
+        if m:
+            dakikalar.append(int(m.group(1)))
+    return sorted(dakikalar)
+
+
 def ms_toplam(m, iy):
     # Uzatma/penalti ile biten macta 90 dk skoru: ilk yari + ikinci yari
     if m.get("AC") in ("10", "11") and iy and m.get("BC") is not None:
@@ -373,6 +407,14 @@ def hatirlatma_mesaji(saat, maclar):
     return "\n".join(satirlar)
 
 
+def iy_kanal_mesaji(saat, maclar):
+    """@ilkyarigol kanali: yalnizca Ilk Yari 1.5 Ust maclari, 5 dk once."""
+    satirlar = [f"⏰ <b>{saat} MAÇLARI</b>", "<i>5 dakika sonra başlıyor</i>", "",
+                "🎯 <b>İLK YARI 1.5 ÜST</b>"]
+    satirlar += [_mac(e).replace("<b>", "").replace("</b>", "") for _, e in maclar]
+    return "\n".join(satirlar)
+
+
 # ------------------------------------------------------------ tarayici
 class Tarayici:
     def __init__(self, gun, token, chat, kayit, adaylar_):
@@ -381,6 +423,22 @@ class Tarayici:
         self.liste = {}
         self.kaynak = None           # xG gozlemi icin (main'de atanir)
         self.degisti = False
+        # Ayri "IY 1.5 Ust" kanali (@ilkyarigol). Kendi botunun anahtari
+        # (IYGOL_BOT_TOKEN) yoksa Oto-BOT'un botu kullanilir; kanalda mesajlar
+        # kanal adiyla gorunur, bu botun kanalda yonetici olmasi yeterli.
+        self.iy_token = (os.environ.get("IYGOL_BOT_TOKEN", "").strip()
+                         or os.environ.get("TELEGRAM_BOT_TOKEN", "").strip())
+        self.iy_chat = os.environ.get("IYGOL_CHAT", "").strip() or "@ilkyarigol"
+
+    def _iy_gonder(self, metin, yanit=None):
+        """IY kanalina gonderir; hata Oto-BOT taramasini durdurmaz."""
+        if not self.iy_token:
+            return None
+        try:
+            return tg.gonder(self.iy_token, self.iy_chat, metin, yanit)
+        except Exception as e:
+            print(f"  [iy-kanal] gonderilemedi: {e}", flush=True)
+            return None
 
     def _st(self, kod):
         return self.kayit.veri["maclar"].setdefault(kod, {"bahis": {}})
@@ -430,12 +488,14 @@ class Tarayici:
 
         if f == "1y":
             dk = dakika(m, f, simdi)
-            if toplam >= 1 and "ilk_gol_dk" not in st:
-                st["ilk_gol_dk"] = dk
-                self.degisti = True
-            if toplam >= 2 and "iki_gol_dk" not in st:
-                st["iki_gol_dk"] = dk
-                self.degisti = True
+            for sira, alan in ((1, "ilk_gol_dk"), (2, "iki_gol_dk")):
+                if toplam >= sira and not st.get(alan + "_kesin"):
+                    v, kesin = self._gol_dk(kod, st, sira, dk, st.get(alan))
+                    if v is not None and (v != st.get(alan) or kesin):
+                        st[alan] = v
+                        if kesin:
+                            st[alan + "_kesin"] = True
+                        self.degisti = True
 
             # Once sonuclandir (esik asildiysa kazandi), sonra yeni tahmin:
             # grupta KAZANDI mesaji bir sonraki tahminden once dussun.
@@ -445,9 +505,11 @@ class Tarayici:
 
             # Kural 1-3: yalnizca ilk yarida
             if (toplam == 0 and R1_BAS <= dk <= R1_SON
-                    and self.adaylar[kod]["beraberlik"] in BERABERLIK):
+                    and self.adaylar[kod]["beraberlik"] in BERABERLIK
+                    and "iy05" not in st["bahis"] and self._ozet_gol(kod, st, dk) in (None, 0)):
                 self.ac(kod, "iy05", dk, (ag, ah))
-            if toplam == 1 and st.get("ilk_gol_dk", 99) <= R2_SON:
+            if (toplam == 1 and st.get("ilk_gol_dk", 99) <= R2_SON and dk >= R2_BEKLE
+                    and "iy15" not in st["bahis"] and self._tek_gol_mu(kod, st, dk)):
                 self.ac(kod, "iy15", dk, (ag, ah))
             if toplam == 2 and st.get("iki_gol_dk", 99) <= R3_SON:
                 self.ac(kod, "iy25", dk, (ag, ah))
@@ -474,6 +536,60 @@ class Tarayici:
             self.kapat(kod, "ms45", "kazandi", (ag, ah), _an(m, f, simdi))
         elif f == "bitti":
             self.kapat(kod, "ms45", "kaybetti", (ag, ah), "Maç sonu")
+
+    def _ozet_gol(self, kod, st, dk):
+        """Mac ozetindeki ilk yari gol sayisi (dakikada en fazla bir istek).
+        Skor akisi gec guncellenebildigi icin tahmin gondermeden once bakilir.
+        Ozet alinamazsa None (skor akisina guvenilir)."""
+        if self.kaynak is None:
+            return None
+        if st.get("_ozet_dk") == dk:
+            return st.get("_ozet_gol")
+        st["_ozet_dk"] = dk
+        try:
+            n = len(ilk_yari_gol_dakikalari(self.kaynak, kod))
+        except Exception as e:
+            print(f"[gol] {kod} ozet kontrol edilemedi: {e}", flush=True)
+            n = None
+        st["_ozet_gol"] = n
+        return n
+
+    def _tek_gol_mu(self, kod, st, dk):
+        """IY 1.5 icin: ozette ilk yarida ikinci gol yoksa True."""
+        n = self._ozet_gol(kod, st, dk)
+        if n is not None and n >= 2:
+            print(f"[gol] {kod} ozette 2. gol var (akis henuz gostermiyor), IY 1.5 gonderilmedi", flush=True)
+            return False
+        return True
+
+    def _gol_dk(self, kod, st, sira, dk, onceki=None):
+        """(sira. golun dakikasi, kesin_mi).
+        Tarama golu ancak bir sonraki yoklamada (60 sn) ve Flashscore'un
+        gecikmesiyle gorur; tarama gec baslamissa ya da yeniden baslatildiysa
+        cok daha sonra. 07.11 Eyupspor-Kocaelispor'da 5. dakikadaki gol 7.
+        dakika sanildi ve tahmin gitmedi. Bu yuzden gercek dakika her zaman
+        mac ozetinden okunur (gol basina tek istek). Ozet golu henuz
+        icermiyorsa gecici olarak goruldugu dakika yazilir ve sonraki
+        yoklamalarda tekrar bakilir (en fazla 8 deneme)."""
+        gorulen = st.setdefault("gol_gorulen", {}).setdefault(str(sira), onceki or dk)
+        if self.kaynak is None:
+            return gorulen, True
+        denemeler = st.setdefault("gol_deneme", {})
+        deneme = denemeler.get(str(sira), 0)
+        if deneme >= 8:
+            return gorulen, True
+        denemeler[str(sira)] = deneme + 1
+        try:
+            dakikalar = ilk_yari_gol_dakikalari(self.kaynak, kod)
+        except Exception as e:
+            print(f"[gol] {kod} mac ozeti alinamadi: {e}", flush=True)
+            dakikalar = []
+        if len(dakikalar) >= sira:
+            gercek = min(gorulen, dakikalar[sira - 1])
+            if gercek != gorulen:
+                print(f"[gol] {kod} {sira}. gol: goruldu {gorulen}', gercek {gercek}'", flush=True)
+            return gercek, True
+        return gorulen, False
 
     # ---- xG gözlemi (sessiz mod)
     def gozle(self, kod, m, f, simdi):
@@ -536,6 +652,19 @@ class Tarayici:
                 slotlar[saat] = self._gonder(hatirlatma_mesaji(saat, maclar))
                 self.degisti = True
                 print(f"  ⏰ {saat} hatirlatmasi ({len(maclar)} mac)", flush=True)
+        # IY 1.5 Ust kanali: ayni zamanlama, yalnizca iy15 maclari
+        if not self.iy_token:
+            return
+        iy_slot = self.kayit.veri.setdefault("iy_slot", {})
+        for saat, maclar in sorted(gruplar.items()):
+            iy = [(k, e) for k, e in maclar if "iy15" in e["bahisler"]]
+            if not iy or saat in iy_slot:
+                continue
+            bas = iy[0][1]["baslama"]
+            if bas - HATIRLAT <= simdi_dt <= bas + GEC_HATIRLAT:
+                iy_slot[saat] = self._iy_gonder(iy_kanal_mesaji(saat, iy))
+                self.degisti = True
+                print(f"  ⏰ [iy-kanal] {saat} ({len(iy)} mac)", flush=True)
 
     def liste_isle(self, kod, m, simdi):
         e = self.liste[kod]
@@ -566,6 +695,9 @@ class Tarayici:
             yanit = self.kayit.veri.get("liste_slot", {}).get(e["saat"])
             self._gonder(sonuc_mesaji(e, kisa, "kazandi", skor, an, liste=True),
                          yanit=yanit)
+            if b == "iy15" and self.kayit.veri.get("iy_slot", {}).get(e["saat"]):
+                self._iy_gonder(sonuc_mesaji(e, kisa, "kazandi", skor, an, liste=True),
+                                yanit=self.kayit.veri["iy_slot"][e["saat"]])
             kazanan.append(b)
             self.degisti = True
             print(f"  ✅ liste {kisa:10s} {e['ev']} - {e['dep']}", flush=True)

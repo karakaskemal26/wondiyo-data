@@ -17,7 +17,10 @@ Yalnizca otomasyon/ligler.py'deki ligler (majör ligler ve alt ligleri;
 kadin, altyapi, rezerv yok). Kurallar birbirinden bagimsizdir: bir mac ikisine birden uyarsa iki
 listede de gorunur. Mesajda oran yazilmaz (Wondiyo kanalindaki gibi).
 
-En sonda gunun kuponu (otomasyon/kupon.py) ayni gruba gonderilir.
+Ardindan gunun surprizleri (otomasyon/surpriz.py): 6+ gol (beraberlik
+5.00+, en olasi 3) ve IY/MS surprizi (gecmis acilis oran eslesmesi, en
+fazla 5). En sonda gunun kuponu (otomasyon/kupon.py) ayni gruba gonderilir:
+1 x 3.5 Üst, 1 x İY 1.5 Üst, 2 x 2.5 Üst, listelerden en dusuk oranlilar.
 
 SONUCLANDIRMA: gonderilen liste (kupon dahil) 'canli-kayit' dalinda
 oncesi/GG.AA.YYYY.json olarak arsivlenir. Ertesi gun butona basilinca
@@ -27,7 +30,7 @@ basilirsa liste birlestirilir; sonuclandirma bir kez gonderilir.
   2.5 Üst  : macin 90 dk toplam golu >= 3
   3.5 Üst  : >= 4
   İY 1.5 Üst: ilk yari toplam golu >= 2
-  Kupon    : 4 macin hepsinde 2.5 Üst tutarsa kazandi
+  Kupon    : her mac kendi bahsiyle; hepsi tutarsa kazandi
 Arsivi olmayan gun (bu ozellikten onceki gunler) bet365 dosyasindan ayni
 kurallarla yeniden kurulur; kupon o durumda sonuclandirilamaz.
 """
@@ -40,6 +43,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import canli_tarama                  # noqa: E402  (kayit dali + skor yardimcilari)
 import kupon as kupon_modulu         # noqa: E402
+import surpriz                       # noqa: E402
+import iy_kanal                      # noqa: E402
 from ligler import lig_uygun         # noqa: E402
 import tg                            # noqa: E402
 import tr_isim                       # noqa: E402
@@ -89,12 +94,14 @@ def bet365_kayitlari(gun):
     return json.loads(dosya.read_text(encoding="utf-8"))
 
 
-def tercihler(gun, sadece_baslamamis=True):
+def _maclar(gun, sadece_baslamamis=True):
+    """Lig filtresine uyan, (istenirse) baslamamis, beraberlik orani olan maclar:
+    [(bet365 kaydi, mac)]"""
     kayitlar = bet365_kayitlari(gun)
     if kayitlar is None:
         return None
     simdi = dt.datetime.now()
-    ust25, ust35 = [], []
+    sonuc = []
     for r in kayitlar:
         z = _zaman(r.get("Tarih"))
         if z is None or z.date() != gun:
@@ -113,7 +120,24 @@ def tercihler(gun, sadece_baslamamis=True):
             "dep": r.get("Dep") or "",
             "lig": r.get("Lig") or "",
             "beraberlik": ms0,
+            "oran": {a: oran(r, a) for a in ("UST25", "UST35", "IYUST15")},
         }
+        sonuc.append((r, m))
+    return sonuc
+
+
+def genel_maclar(gun):
+    """Kupon icin yedek havuz: kurala bakmadan butun uygun maclar."""
+    return [m for _, m in (_maclar(gun) or [])]
+
+
+def tercihler(gun, sadece_baslamamis=True):
+    maclar = _maclar(gun, sadece_baslamamis)
+    if maclar is None:
+        return None
+    ust25, ust35 = [], []
+    for r, m in maclar:
+        ms0 = m["beraberlik"]
         if oran(r, "UST25") in UST25_ORANLARI or ms0 in UST25_BERABERLIK:
             ust25.append(m)
         if ms0 in UST35_BERABERLIK:
@@ -221,15 +245,19 @@ def sonuc_mesaji(arsiv, kaynak, skor, gun, toplam=None):
         durumlar = []
         for m in kupon["maclar"]:
             s = skor.get(m.get("kod"))
-            ev, dep = tg.kacir(m["ev"]), tg.kacir(m["dep"])
+            ev = tg.kacir(tr_isim.takim(m["ev"]))
+            dep = tg.kacir(tr_isim.takim(m["dep"]))
+            # eski kuponlarda bahis alani yok: hepsi 2.5 Ust idi
+            _, kisa, tur, esik = KURAL[m.get("bahis", "ust25")]
             if not s:
                 durumlar.append(None)
-                detay.append(f"\u26aa <code>  \u2013  </code>  {ev} \u2013 {dep}")
+                detay.append(f"\u26aa <code>  \u2013  </code>  {ev} \u2013 {dep} \u00b7 {kisa}")
                 continue
-            e, d_ = s["ms"]
-            durumlar.append(e + d_ >= 3)
-            im = TUTTU if e + d_ >= 3 else TUTMADI
-            detay.append(f"{im} <code>{e}-{d_}</code>  {ev} \u2013 {dep}")
+            e, d_ = s[tur]
+            durumlar.append(e + d_ >= esik)
+            im = TUTTU if e + d_ >= esik else TUTMADI
+            on = "\u0130Y " if tur == "iy" else ""
+            detay.append(f"{im} <code>{on}{e}-{d_}</code>  {ev} \u2013 {dep} \u00b7 {kisa}")
         if False in durumlar:
             kd = "\u274c KAYBETT\u0130"
         elif None in durumlar:
@@ -237,6 +265,35 @@ def sonuc_mesaji(arsiv, kaynak, skor, gun, toplam=None):
         else:
             kd = "\u2705 KAZANDI"
         ozet.append(f"\U0001f3ab Kupon: <b>{kd}</b> \u00b7 {kupon.get('toplam', 0):.2f}")
+
+    sur = arsiv.get("surpriz") or {}
+    for anahtar, baslik, kisa, isaret in (("alti", "🎲 6+ GOL", "6+ Gol", "🎲"),
+                                          ("iyms", "🔮 İY/MS SÜRPRİZİ", "İY/MS", "🔮")):
+        maclar = sur.get(anahtar) or []
+        if not maclar:
+            continue
+        detay += ["", f"<b>{baslik}</b>"]
+        tutan = biten = 0
+        for m in maclar:
+            sk = skor.get(m.get("kod"))
+            ev = tg.kacir(tr_isim.takim(m["ev"]))
+            dep = tg.kacir(tr_isim.takim(m["dep"]))
+            etiket = "" if anahtar == "alti" else f" · {m['iyms']}"
+            if not sk:
+                detay.append(f"\u26aa <code>  \u2013  </code>  {ev} \u2013 {dep}{etiket}")
+                continue
+            e, d_ = sk["ms"]
+            ie, id_ = sk["iy"]
+            if anahtar == "alti":
+                tuttu, goster = e + d_ >= 6, f"{e}-{d_}"
+            else:
+                sg = lambda x, y: "1" if x > y else "2" if x < y else "0"
+                tuttu = f"{sg(ie, id_)}/{sg(e, d_)}" == m["iyms"]
+                goster = f"{ie}-{id_} / {e}-{d_}"
+            biten += 1
+            tutan += tuttu
+            detay.append(f"{TUTTU if tuttu else TUTMADI} <code>{goster}</code>  {ev} \u2013 {dep}{etiket}")
+        ozet.append(f"{isaret} {kisa}: <b>{tutan}/{biten}</b>")
 
     if not ozet:
         return []
@@ -322,7 +379,7 @@ def canli_ozet(gun, toplam=None):
     return satirlar + detay, k
 
 
-def bugunu_arsivle(gun, t, k_kupon):
+def bugunu_arsivle(gun, t, k_kupon, sur=None, iy_liste=False):
     """Gonderilen listeyi arsive yazar; ayni gun tekrar basilirsa birlestirir."""
     k = canli_tarama.Kayit(gun, "oncesi")
     k.oku()
@@ -337,26 +394,114 @@ def bugunu_arsivle(gun, t, k_kupon):
         # ilk gonderilen kupon gecerli; sonradan basmak kuponu degistirmez
         "kupon": eski.get("kupon") or (
             {"maclar": k_kupon["maclar"], "toplam": k_kupon["toplam"]} if k_kupon else None),
+        # ilk gonderilen surprizler gecerli
+        "surpriz": eski.get("surpriz") or sur,
+        # @ilkyarigol kanalina gunun listesi gitti mi (bir kez gider)
+        "iy_liste_gonderildi": bool(eski.get("iy_liste_gonderildi") or iy_liste),
         "sonuclandi": False,
     }
     k.yaz()
+
+
+def surprizleri_hazirla(gun):
+    maclar = _maclar(gun) or []
+    sur = {"alti": [], "iyms": []}
+    try:
+        sur["alti"] = surpriz.alti_gol(maclar)
+    except Exception as e:
+        print(f"UYARI: 6+ gol surprizi cikarilamadi: {e}", flush=True)
+    try:
+        # Ayni mac iki surprizde birden yer almasin (6+ gol oncelikli)
+        alti_kod = {m["kod"] for m in sur["alti"]}
+        sur["iyms"] = surpriz.iyms([(r, m) for r, m in maclar if m["kod"] not in alti_kod])
+    except Exception as e:
+        print(f"UYARI: IY/MS surprizi cikarilamadi: {e}", flush=True)
+    # Site (ana sayfa 'Gunun One Cikanlari') ve kartlar icin: gecmis ornekler
+    # ve Turkce gosterim adlari arsive birlikte yazilir.
+    for anahtar in ("iyms", "alti"):
+        for m in sur[anahtar]:
+            try:
+                m["ornek"] = surpriz.ornekler(m["acilis"], m.get("iyms") if anahtar == "iyms" else None)
+            except Exception as e:
+                print(f"UYARI: ornek cikarilamadi: {e}", flush=True)
+                m["ornek"] = []
+            bayrak, lig = tr_isim.lig(m.get("lig", ""))
+            m["goster"] = {"ev": tr_isim.takim(m["ev"]), "dep": tr_isim.takim(m["dep"]),
+                           "lig": lig, "bayrak": bayrak}
+    print(f"[surpriz] 6+ gol: {len(sur['alti'])} mac | IY/MS: {len(sur['iyms'])} mac", flush=True)
+    return sur
+
+
+def surpriz_mesaji(sur, gun):
+    if not (sur["alti"] or sur["iyms"]):
+        return []
+    satirlar = ["<b>💥 GÜNÜN SÜRPRİZLERİ</b>",
+                f"<i>{tg.kacir(tr_isim.tarih(f'{gun:%d.%m.%Y}'))}</i>"]
+    if sur["alti"]:
+        satirlar += ["", "<b>🎲 6+ GOL · Maç sonucu 5.5 Üst</b>"]
+        for m in sur["alti"]:
+            satirlar.append(f"<code>{m['saat']}</code>  {tg.kacir(tr_isim.takim(m['ev']))} – "
+                            f"{tg.kacir(tr_isim.takim(m['dep']))}")
+    if sur["iyms"]:
+        satirlar += ["", "<b>🔮 İY/MS SÜRPRİZİ</b>"]
+        for m in sur["iyms"]:
+            satirlar.append(f"<code>{m['saat']}</code>  {tg.kacir(tr_isim.takim(m['ev']))} – "
+                            f"{tg.kacir(tr_isim.takim(m['dep']))} · <b>{m['iyms']}</b>")
+    return tg.parcala(satirlar)
+
+
+def surpriz_gonder(token, chat, sur, gun):
+    """Surprizleri tek tek kart (fotograf) olarak gonderir; her kartin altinda
+    mac bilgisi yazar. Kartlar uretilemezse yazili mesaj gider.
+    Gonderilen mesaj numaralari sur["mesaj_id"]'ye yazilir (sonradan silmek icin)."""
+    if not (sur.get("alti") or sur.get("iyms")):
+        return
+    tarih = f"{gun:%d.%m.%Y}"
+    try:
+        import tempfile
+        import kart
+        sayfalar, aciklamalar = [], []
+        for anahtar, etiket in (("iyms", "🔮 İY/MS SÜRPRİZİ"), ("alti", "🎲 6+ GOL SÜRPRİZİ")):
+            for i, m in enumerate(sur.get(anahtar) or []):
+                if anahtar == "iyms":
+                    h = kart.iyms_html(m, m.get("ornek") or surpriz.ornekler(m["acilis"], m["iyms"]), tarih)
+                    tahmin = f"İY/MS <b>{m['iyms']}</b>"
+                else:
+                    h = kart.alti_html(m, m.get("ornek") or surpriz.ornekler(m["acilis"]), tarih)
+                    tahmin = "<b>6+ gol</b> (5.5 Üst)"
+                sayfalar.append((f"{anahtar}{i}", h))
+                aciklamalar.append(f"<b>{etiket}</b>\n<code>{m['saat']}</code>  "
+                                   f"{tg.kacir(tr_isim.takim(m['ev']))} – {tg.kacir(tr_isim.takim(m['dep']))}"
+                                   f"\n🎯 {tahmin}")
+        yollar = kart.png_yap(sayfalar, tempfile.mkdtemp(prefix="kart_"))
+        idler = []
+        for yol, aciklama in zip(yollar, aciklamalar):
+            idler += tg.foto_albumu(token, chat, [yol], aciklama)
+        sur["mesaj_id"] = idler
+        print(f"[surpriz] {len(yollar)} kart tek tek gonderildi", flush=True)
+        return
+    except tg.ChatBulunamadi:
+        raise
+    except Exception as e:
+        print(f"UYARI: surpriz kartlari gonderilemedi, yazili gonderiliyor: {e}", flush=True)
+    sur["mesaj_id"] = [tg.gonder(token, chat, p) for p in surpriz_mesaji(sur, gun)]
 
 
 def kupon_mesaji(k):
     satirlar = [
         "<b>\U0001f3ab GÜNÜN KUPONU</b>",
         f"<i>{tg.kacir(tr_isim.tarih(k['tarih']))}</i>",
-        "",
     ]
     for m in k["maclar"]:
-        satirlar.append(f"<code>{tg.kacir(m['saat'])}</code>  "
-                        f"<b>{tg.kacir(m['ev'])} – {tg.kacir(m['dep'])}</b>")
-        satirlar.append(f"        maç sonucu 2.5 üst &gt; "
-                        f"<b>{m['ust25']:.2f}</b>")
-    satirlar += ["", f"\U0001f4b0 <b>TOPLAM ORAN: {k['toplam']:.2f}</b>"]
-    if not k.get("hedefte", True):
-        satirlar.append("<i>(bugünkü adaylarla 4.00-10.00 aralığına "
-                        "ulaşılamadı, en yakını seçildi)</i>")
+        bayrak, lig = tr_isim.lig(m.get("lig", ""))
+        ev = tg.kacir(tr_isim.takim(m["ev"]))
+        dep = tg.kacir(tr_isim.takim(m["dep"]))
+        satirlar += ["",
+                     f"<code>{tg.kacir(m['saat'])}</code>  <b>{ev} – {dep}</b>",
+                     f"{bayrak} {tg.kacir(lig)}".strip(),
+                     f"\U0001f3af {tg.kacir(kupon_modulu.BAHISLER[m['bahis']][1])} · <b>{m['oran']:.2f}</b>"]
+    satirlar += ["", f"\U0001f4b0 <b>TOPLAM ORAN: {k['toplam']:.2f}</b>",
+                 "<i>(bet365 oranları)</i>"]
     return tg.parcala(satirlar)
 
 
@@ -371,6 +516,23 @@ def main():
         tg.chat_adaylari(token)
         return 1
 
+    if os.environ.get("IY_TEST") == "1":
+        return iy_kanal.test()
+    if os.environ.get("IY_LISTE") == "1":
+        # Elle: bugunun baslamamis IY 1.5 Ust listesini kanala gonder
+        g = dt.date.today()
+        ak = canli_tarama.Kayit(g, "oncesi")
+        ak.oku()
+        tt = tercihler(g) or {"ust35": []}
+        if not iy_kanal.liste(g, tt["ust35"]):
+            print("Gonderilecek IY 1.5 Ust maci yok.")
+            return 0
+        if "ust25" in ak.veri:
+            ak.veri["iy_liste_gonderildi"] = True
+            ak.yaz()
+        print("OK: IY listesi gonderildi.")
+        return 0
+
     gun = dt.date.today()
     t = tercihler(gun)
     if t is None:
@@ -378,6 +540,72 @@ def main():
         return 1
     print(f"2.5 Ust: {len(t['ust25'])} mac | 3.5 Ust / IY 1.5 Ust: {len(t['ust35'])} mac",
           flush=True)
+    # SADECE_SURPRIZ=1: yalnizca bugunun surprizleri (baslamamis maclar)
+    # gonderilir; arsivde surpriz yoksa yazilir.
+    if os.environ.get("SADECE_SURPRIZ") == "1":
+        sur = surprizleri_hazirla(gun)
+        if not (sur["alti"] or sur["iyms"]):
+            print("Bugun surprize uyan baslamamis mac yok.")
+            return 0
+        # Bugun daha once gonderilmis surpriz mesajlari varsa once silinir
+        # (yeniden gonderimde kanalda iki kopya kalmasin).
+        try:
+            ak0 = canli_tarama.Kayit(gun, "oncesi")
+            ak0.oku()
+            eski_id = ((ak0.veri.get("surpriz") or {}).get("mesaj_id")) or []
+            silinen = sum(tg.sil(token, chat, i) for i in eski_id if i)
+            print(f"[surpriz] eski mesajlar: {silinen}/{len(eski_id)} silindi", flush=True)
+        except Exception as e:
+            print(f"UYARI: eski surpriz mesajlari silinemedi: {e}", flush=True)
+        try:
+            surpriz_gonder(token, chat, sur, gun)
+        except tg.ChatBulunamadi as e:
+            print(f"HATA: {e}")
+            return 1
+        ak = canli_tarama.Kayit(gun, "oncesi")
+        ak.oku()
+        if "ust25" in ak.veri:
+            ak.veri["surpriz"] = sur
+            ak.yaz()
+        else:
+            bugunu_arsivle(gun, t, None, sur)
+        print("OK: surprizler gonderildi.")
+        return 0
+
+    # SADECE_LISTE=1: yalnizca bugunun listesi (baslamamis maclar) yeniden
+    # gonderilir ve arsive eklenir; raporlar ve kupon gitmez.
+    if os.environ.get("SADECE_LISTE") == "1":
+        try:
+            tg.hepsini_gonder(token, chat, tercih_mesaji(t, gun))
+        except tg.ChatBulunamadi as e:
+            print(f"HATA: {e}")
+            return 1
+        bugunu_arsivle(gun, t, None)
+        print("OK: liste gonderildi.")
+        return 0
+
+    # SADECE_KUPON=1: yalnizca bugunun kuponu (yeniden) olusturulup gonderilir;
+    # arsivdeki kupon bununla degistirilir (yarin bu sonuclandirilir).
+    if os.environ.get("SADECE_KUPON") == "1":
+        k = kupon_modulu.kupon(gun, t, genel_maclar(gun))
+        if not k:
+            print("Kupon olusturulamadi (uygun mac yok).")
+            return 1
+        try:
+            tg.hepsini_gonder(token, chat, kupon_mesaji(k))
+        except tg.ChatBulunamadi as e:
+            print(f"HATA: {e}")
+            return 1
+        ak = canli_tarama.Kayit(gun, "oncesi")
+        ak.oku()
+        if "ust25" in ak.veri:
+            ak.veri["kupon"] = {"maclar": k["maclar"], "toplam": k["toplam"]}
+            ak.yaz()
+        else:
+            bugunu_arsivle(gun, t, k)
+        print("OK: kupon gonderildi.")
+        return 0
+
     # SADECE_EKSIK=1: bugunun listesi tekrar gonderilmez; yalnizca henuz
     # gitmemis olanlar gider (dunun raporlari, bugunun kuponu).
     sadece_eksik = os.environ.get("SADECE_EKSIK") == "1"
@@ -409,6 +637,10 @@ def main():
 
     # 2) Bugunun listesi + kupon
     parcalar = [] if sadece_eksik else tercih_mesaji(t, gun)
+    sur = None
+    if not sadece_eksik:
+        sur = surprizleri_hazirla(gun)
+    liste_parcalari, parcalar = parcalar, []
     k = None
     kupon_gitti = False
     if sadece_eksik:
@@ -420,7 +652,7 @@ def main():
             print(f"UYARI: bugunun arsivi okunamadi: {e}", flush=True)
     if not kupon_gitti:
         try:
-            k = kupon_modulu.kupon(gun)
+            k = kupon_modulu.kupon(gun, t, genel_maclar(gun))
             if k and k["maclar"]:
                 parcalar += kupon_mesaji(k)
             else:
@@ -439,12 +671,37 @@ def main():
             tg.hepsini_gonder(token, chat, canli_parcalari)
             canli_kayit.veri["ozet_gonderildi"] = True
             canli_kayit.yaz()
+        if liste_parcalari:
+            tg.hepsini_gonder(token, chat, liste_parcalari)
+        if sur:
+            try:
+                surpriz_gonder(token, chat, sur, gun)
+            except tg.ChatBulunamadi:
+                raise
+            except Exception as e:
+                print(f"UYARI: surprizler gonderilemedi: {e}", flush=True)
         if parcalar:
             tg.hepsini_gonder(token, chat, parcalar)
     except tg.ChatBulunamadi as e:
         print(f"HATA: {e}\nGirilen TELEGRAM_CHAT_ID_2 calismadi. Adaylar:")
         tg.chat_adaylari(token)
         return 1
+
+    # @ilkyarigol kanali: dunun IY 1.5 Ust sonuc raporu (bir kez), ardindan
+    # bugunun IY 1.5 Ust listesi (bir kez; maç oncesi arsivinde isaretlenir)
+    try:
+        iy_kanal.rapor(dun, _skorlar)
+    except Exception as e:
+        print(f"UYARI: IY kanali raporu gonderilemedi: {e}", flush=True)
+    iy_liste_gitti = False
+    if not sadece_eksik:
+        try:
+            ak0 = canli_tarama.Kayit(gun, "oncesi")
+            ak0.oku()
+            if not ak0.veri.get("iy_liste_gonderildi"):
+                iy_liste_gitti = iy_kanal.liste(gun, t["ust35"])
+        except Exception as e:
+            print(f"UYARI: IY kanali listesi gonderilemedi: {e}", flush=True)
 
     # 3) Yarin sonuclandirilabilsin diye arsivle
     try:
@@ -455,7 +712,7 @@ def main():
                 ak.veri["kupon"] = {"maclar": k["maclar"], "toplam": k["toplam"]}
                 ak.yaz()
         else:
-            bugunu_arsivle(gun, t, k if (k and k.get("maclar")) else None)
+            bugunu_arsivle(gun, t, k if (k and k.get("maclar")) else None, sur, iy_liste_gitti)
     except Exception as e:
         print(f"UYARI: arsivlenemedi: {e}", flush=True)
     print("OK: tercihler gonderildi.")
