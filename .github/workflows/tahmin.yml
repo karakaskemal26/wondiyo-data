@@ -1,17 +1,13 @@
 name: Tahmin
-run-name: "${{ (github.event_name == 'schedule' || inputs.hangisi == 'gunluk') && 'Tahmin · gunluk (oncesi + canli)' || format('Tahmin · {0}', inputs.hangisi) }}"
+run-name: "${{ github.event_name == 'schedule' && 'Tahmin · sabah' || format('Tahmin · {0}', inputs.hangisi) }}"
 
 # Tahmin uygulamasindaki (tahmin/) butonlar bu akisi workflow_dispatch ile
 # tetikler. Mesajlar Wondiyo kanalina degil, ayri tahmin grubuna gider
 # (TELEGRAM_CHAT_ID_2).
 on:
-  # Her sabah: once mac oncesi tercihler (dunun sonucu + gunun listesi),
-  # ardindan canli tarama 00:00'a kadar calisir.
-  # GitHub'in zamanlayicisi bu repoda guvenilmez (02.11'de 9 saat gecikti,
-  # 03.11'de hic calismadi). Asil tetikleyici bekci.yml: 07:00'ye kadar
-  # bekleyip "gunluk" secenegiyle bu akisi baslatir. Asagidaki zamanlamalar
-  # yalnizca yedek; hangisi once gelirse calisir, digeri "bugun zaten
-  # yapildi mi" kontrolunde atlanir.
+  # Gunde bir kez, sabah: dunun raporu, gunun listesi, surprizler, kupon.
+  # Canli tarama ve bekci KALDIRILDI (uzun sureli Actions isi yok).
+  # Iki zamanlama yedek icin; ikincisi "bugun yapildi mi" kontrolunde atlanir.
   schedule:
     - cron: "55 3 * * *"   # 06:55 TR -- asil
     - cron: "40 4 * * *"   # 07:40 TR -- yedek
@@ -24,27 +20,19 @@ on:
         type: choice
         options:
           - oncesi
-          - canli
-          - gunluk    # oncesi + canli, zamanlanmis calisma gibi (bekci kullanir)
           - eksik     # yalnizca gitmemis olanlar: dunun raporlari, bugunun kuponu
           - kupon     # yalnizca bugunun kuponu (yeniden), arsivdeki kuponu degistirir
           - liste     # yalnizca bugunun listesi (yeniden), arsive eklenir
           - surpriz   # yalnizca bugunun surprizleri (6+ gol, IY/MS)
           - iy-test   # IY 1.5 Ust kanalina (@ilkyarigol) test mesaji
           - iy-liste  # IY 1.5 Ust kanalina bugunun listesi
-      gun:
-        description: "Tarama gunu GG.AA.YYYY (yalnizca tarama kendini yeniden tetiklediginde)"
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: write    # bet365 verisi + canli-kayit dali
-  actions: write     # canli tarama 6 saat dolunca kendini yeniden tetikler
 
 jobs:
   oncesi:
-    if: github.event_name == 'schedule' || inputs.hangisi == 'oncesi' || inputs.hangisi == 'eksik' || inputs.hangisi == 'gunluk' || inputs.hangisi == 'kupon' || inputs.hangisi == 'liste' || inputs.hangisi == 'surpriz' || inputs.hangisi == 'iy-test' || inputs.hangisi == 'iy-liste'
+    if: github.event_name == 'schedule' || inputs.hangisi == 'oncesi' || inputs.hangisi == 'eksik' || inputs.hangisi == 'kupon' || inputs.hangisi == 'liste' || inputs.hangisi == 'surpriz' || inputs.hangisi == 'iy-test' || inputs.hangisi == 'iy-liste'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -64,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           YOL: oncesi
-        run: bash otomasyon/bugun_yapildi_mi.sh "${{ inputs.hangisi == 'gunluk' && 'schedule' || github.event_name }}"
+        run: bash otomasyon/bugun_yapildi_mi.sh "${{ github.event_name }}"
 
       - uses: actions/setup-python@v5
         if: steps.kapi.outputs.calis == 'true'
@@ -108,62 +96,3 @@ jobs:
           IYGOL_BOT_TOKEN: ${{ secrets.IYGOL_BOT_TOKEN }}
         run: python otomasyon/tahmin_oncesi.py
 
-  canli:
-    # Gunluk calismada mac oncesi isi bitince baslar (bet365 verisi ve
-    # liste arsivi hazir olsun); elle tetiklenince dogrudan baslar.
-    needs: oncesi
-    if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.hangisi == 'canli' || inputs.hangisi == 'gunluk') }}
-    runs-on: ubuntu-latest
-    # GitHub'in ust siniri 6 saat; tarama 340 dk sonra kendini yeniden
-    # tetikleyip cikar, kalan pay kayit yazmak icin.
-    timeout-minutes: 355
-    concurrency:
-      group: tahmin-canli
-      cancel-in-progress: false
-    env:
-      TZ: Europe/Istanbul
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Bugun yapildi mi
-        id: kapi
-        env:
-          GH_TOKEN: ${{ github.token }}
-          YOL: kayit
-        run: bash otomasyon/bugun_yapildi_mi.sh "${{ inputs.hangisi == 'gunluk' && 'schedule' || github.event_name }}"
-
-      - uses: actions/setup-python@v5
-        if: steps.kapi.outputs.calis == 'true'
-        with:
-          python-version: "3.12"
-
-      - name: Paketler
-        if: steps.kapi.outputs.calis == 'true'
-        run: pip install --quiet requests
-
-      # Yeniden tetiklenen taramada veri zaten hazir.
-      - name: bet365 verisini hazirla
-        if: ${{ steps.kapi.outputs.calis == 'true' && !inputs.gun }}
-        run: bash otomasyon/bet365_hazirla.sh
-
-      # Bekci zinciri koptuysa (iptal, GitHub hatasi) yeniden kurulsun;
-      # yeni bekci eskisini iptal eder, ayni anda tek bekci kalir.
-      - name: Bekciyi kur
-        if: steps.kapi.outputs.calis == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh workflow run bekci.yml --repo "$GITHUB_REPOSITORY" || echo "UYARI - bekci baslatilamadi"
-
-      - name: Canli tarama
-        if: steps.kapi.outputs.calis == 'true'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID_2: ${{ secrets.TELEGRAM_CHAT_ID_2 }}
-          GITHUB_TOKEN: ${{ github.token }}
-          TARAMA_GUN: ${{ inputs.gun }}
-          # Ayri "IY 1.5 Ust" kanali (@ilkyarigol): maclardan 5 dk once
-          IYGOL_BOT_TOKEN: ${{ secrets.IYGOL_BOT_TOKEN }}
-        run: python otomasyon/canli_tarama.py
