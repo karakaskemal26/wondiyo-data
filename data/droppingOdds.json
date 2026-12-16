@@ -1,322 +1,402 @@
 [
   {
     "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "CE Europa",
-    "awayTeam": "Málaga CF",
+    "homeTeam": "Sporting CP",
+    "awayTeam": "Atletico CP",
+    "saat": "23:45",
+    "tournament": "Taça de Portugal",
+    "category": "Portugal",
+    "dropPercentage": 34.615384615385,
+    "droppingChoice": "X",
+    "currentOdds": {
+      "1": 1.09,
+      "X": 8.5,
+      "2": 23.0
+    },
+    "initialOdds": {
+      "1": 1.04,
+      "X": 13.0,
+      "2": 34.0
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Manchester City",
+    "awayTeam": "FK Austria Wien",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 32.352941176471,
+    "droppingChoice": "2",
+    "currentOdds": {
+      "1": 1.08,
+      "X": 11.0,
+      "2": 23.0
+    },
+    "initialOdds": {
+      "1": 1.05,
+      "X": 13.0,
+      "2": 34.0
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Reus FC Reddis",
+    "awayTeam": "Real Sociedad",
     "saat": "21:00",
     "tournament": "Copa del Rey",
     "category": "Spain",
-    "dropPercentage": 31.111111111111,
+    "dropPercentage": 31.25,
     "droppingChoice": "1",
     "currentOdds": {
-      "1": 3.1,
-      "X": 3.5,
-      "2": 2.15
-    },
-    "initialOdds": {
-      "1": 4.5,
-      "X": 3.75,
-      "2": 1.71
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Adelaide United",
-    "awayTeam": "Brisbane Roar",
-    "saat": "11:30",
-    "tournament": "A-League Men",
-    "category": "Australia",
-    "dropPercentage": 26.571428571429,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 2.35,
-      "X": 3.7,
-      "2": 2.58
-    },
-    "initialOdds": {
-      "1": 1.81,
-      "X": 3.9,
-      "2": 3.5
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "The Spartans FC",
-    "awayTeam": "Dumbarton",
-    "saat": "22:45",
-    "tournament": "League Two",
-    "category": "Scotland",
-    "dropPercentage": 21.532425571198,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 1.83,
-      "X": 3.6,
-      "2": 3.4
-    },
-    "initialOdds": {
-      "1": 1.57,
-      "X": 4.0,
-      "2": 4.33
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Al-Ahli",
-    "awayTeam": "Al-Ettifaq",
-    "saat": "20:00",
-    "tournament": "Saudi Pro League",
-    "category": "Saudi Arabia",
-    "dropPercentage": 17.647058823529,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 1.36,
-      "X": 4.5,
-      "2": 7.0
-    },
-    "initialOdds": {
-      "1": 1.3,
-      "X": 4.75,
-      "2": 8.5
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Barrow AFC",
-    "awayTeam": "Forest Green Rovers",
-    "saat": "22:45",
-    "tournament": "National League",
-    "category": "England",
-    "dropPercentage": 16.681818181818,
-    "droppingChoice": "1",
-    "currentOdds": {
-      "1": 1.83,
-      "X": 3.7,
-      "2": 3.6
-    },
-    "initialOdds": {
-      "1": 2.2,
-      "X": 3.6,
-      "2": 2.75
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Bologna",
-    "awayTeam": "Palermo",
-    "saat": "23:00",
-    "tournament": "Coppa Italia",
-    "category": "Italy",
-    "dropPercentage": 9.5238095238095,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 1.57,
-      "X": 4.33,
-      "2": 4.75
-    },
-    "initialOdds": {
-      "1": 1.49,
-      "X": 4.5,
-      "2": 5.25
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Barnsley",
-    "awayTeam": "Milton Keynes Dons",
-    "saat": "22:45",
-    "tournament": "League One",
-    "category": "England",
-    "dropPercentage": 8.6363636363637,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 3.0,
-      "X": 4.1,
-      "2": 2.01
-    },
-    "initialOdds": {
-      "1": 2.58,
-      "X": 3.7,
-      "2": 2.2
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "FC Cartagena",
-    "awayTeam": "Sevilla",
-    "saat": "23:00",
-    "tournament": "Copa del Rey",
-    "category": "Spain",
-    "dropPercentage": 7.6923076923077,
-    "droppingChoice": "1",
-    "currentOdds": {
-      "1": 6.0,
-      "X": 4.0,
-      "2": 1.51
-    },
-    "initialOdds": {
-      "1": 6.5,
-      "X": 4.2,
-      "2": 1.46
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Cove Rangers",
-    "awayTeam": "East Kilbride",
-    "saat": "22:45",
-    "tournament": "League One",
-    "category": "Scotland",
-    "dropPercentage": 7.6923076923077,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 3.4,
-      "X": 3.7,
-      "2": 1.8
-    },
-    "initialOdds": {
-      "1": 3.1,
-      "X": 3.6,
-      "2": 1.95
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "América de Cali",
-    "awayTeam": "Once Caldas",
-    "saat": "03:30",
-    "tournament": "Copa DIMAYOR, Knockout Stage",
-    "category": "Colombia",
-    "dropPercentage": 7.1428571428572,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 2.0,
-      "X": 3.25,
-      "2": 3.9
-    },
-    "initialOdds": {
-      "1": 1.75,
-      "X": 3.5,
-      "2": 4.2
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Colchester United",
-    "awayTeam": "Port Vale",
-    "saat": "22:45",
-    "tournament": "League Two",
-    "category": "England",
-    "dropPercentage": 6.6666666666667,
-    "droppingChoice": "2",
-    "currentOdds": {
-      "1": 3.1,
-      "X": 3.4,
-      "2": 2.1
-    },
-    "initialOdds": {
-      "1": 2.75,
-      "X": 3.25,
-      "2": 2.25
-    }
-  },
-  {
-    "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Zamora CF",
-    "awayTeam": "Real Betis",
-    "saat": "21:00",
-    "tournament": "Copa del Rey",
-    "category": "Spain",
-    "dropPercentage": 6.25,
-    "droppingChoice": "1",
-    "currentOdds": {
-      "1": 7.5,
-      "X": 5.0,
-      "2": 1.35
+      "1": 5.5,
+      "X": 7.0,
+      "2": 1.3
     },
     "initialOdds": {
       "1": 8.0,
-      "X": 5.0,
-      "2": 1.33
+      "X": 7.0,
+      "2": 1.25
     }
   },
   {
     "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Antequera",
-    "awayTeam": "Villarreal",
+    "homeTeam": "Mirandés",
+    "awayTeam": "Deportivo de A Coruña",
     "saat": "23:00",
     "tournament": "Copa del Rey",
     "category": "Spain",
-    "dropPercentage": 6.1643835616438,
-    "droppingChoice": "2",
+    "dropPercentage": 29.52380952381,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 3.7,
+      "X": 3.6,
+      "2": 1.91
+    },
+    "initialOdds": {
+      "1": 5.25,
+      "X": 4.2,
+      "2": 1.57
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "HB Køge",
+    "awayTeam": "Benfica",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 27.41935483871,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 2.25,
+      "X": 3.75,
+      "2": 2.8
+    },
+    "initialOdds": {
+      "1": 3.1,
+      "X": 3.7,
+      "2": 2.0
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Servette FC Chênois Féminin",
+    "awayTeam": "Paris FC",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 25,
+    "droppingChoice": "1",
     "currentOdds": {
       "1": 7.5,
-      "X": 4.75,
-      "2": 1.37
+      "X": 5.25,
+      "2": 1.33
     },
     "initialOdds": {
-      "1": 6.5,
-      "X": 4.2,
-      "2": 1.46
+      "1": 10.0,
+      "X": 6.0,
+      "2": 1.2
     }
   },
   {
     "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Peterborough United",
-    "awayTeam": "Notts County",
-    "saat": "22:45",
-    "tournament": "League One",
+    "homeTeam": "HSV Hoek",
+    "awayTeam": "AZ Alkmaar",
+    "saat": "22:00",
+    "tournament": "KNVB beker",
+    "category": "Netherlands",
+    "dropPercentage": 21.052631578947,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 15.0,
+      "X": 8.5,
+      "2": 1.12
+    },
+    "initialOdds": {
+      "1": 19.0,
+      "X": 9.0,
+      "2": 1.08
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Liverpool FC",
+    "awayTeam": "Bournemouth",
+    "saat": "23:00",
+    "tournament": "EFL Cup",
     "category": "England",
-    "dropPercentage": 5,
+    "dropPercentage": 20,
     "droppingChoice": "2",
     "currentOdds": {
-      "1": 2.2,
-      "X": 3.5,
-      "2": 2.85
+      "1": 1.86,
+      "X": 3.8,
+      "2": 3.6
     },
     "initialOdds": {
-      "1": 2.05,
-      "X": 3.5,
-      "2": 3.0
+      "1": 1.66,
+      "X": 3.8,
+      "2": 4.5
     }
   },
   {
     "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Al-Hazem",
-    "awayTeam": "Al-Qadsiah",
-    "saat": "17:50",
-    "tournament": "Saudi Pro League",
-    "category": "Saudi Arabia",
-    "dropPercentage": 4.5454545454545,
-    "droppingChoice": "X",
+    "homeTeam": "Rayo Majadahonda",
+    "awayTeam": "Osasuna",
+    "saat": "23:00",
+    "tournament": "Copa del Rey",
+    "category": "Spain",
+    "dropPercentage": 18,
+    "droppingChoice": "1",
     "currentOdds": {
-      "1": 6.25,
-      "X": 5.25,
-      "2": 1.36
+      "1": 4.1,
+      "X": 3.8,
+      "2": 1.76
     },
     "initialOdds": {
-      "1": 6.5,
-      "X": 5.5,
+      "1": 5.0,
+      "X": 4.33,
+      "2": 1.57
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "UE Sant Andreu",
+    "awayTeam": "Valencia",
+    "saat": "23:00",
+    "tournament": "Copa del Rey",
+    "category": "Spain",
+    "dropPercentage": 18,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 4.1,
+      "X": 3.7,
+      "2": 1.81
+    },
+    "initialOdds": {
+      "1": 5.0,
+      "X": 4.33,
+      "2": 1.57
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "FC Bayern München",
+    "awayTeam": "Fútbol Club Barcelona",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 17.857142857143,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 5.75,
+      "X": 5.0,
+      "2": 1.45
+    },
+    "initialOdds": {
+      "1": 7.0,
+      "X": 4.5,
       "2": 1.33
     }
   },
   {
     "categoryKey": "oran-dusen-maclar",
-    "homeTeam": "Dunfermline Athletic",
-    "awayTeam": "Greenock Morton",
-    "saat": "22:45",
-    "tournament": "Championship",
-    "category": "Scotland",
-    "dropPercentage": 3.8461538461539,
-    "droppingChoice": "1",
+    "homeTeam": "K. Beerschot V.A.",
+    "awayTeam": "Club NXT U23",
+    "saat": "22:00",
+    "tournament": "Challenger Pro League",
+    "category": "Belgium",
+    "dropPercentage": 16.666666666667,
+    "droppingChoice": "2",
     "currentOdds": {
-      "1": 1.25,
-      "X": 5.0,
-      "2": 10.0
+      "1": 1.3,
+      "X": 5.75,
+      "2": 7.5
     },
     "initialOdds": {
-      "1": 1.3,
-      "X": 5.0,
-      "2": 8.0
+      "1": 1.25,
+      "X": 6.0,
+      "2": 9.0
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "APS Atromitos Athinon",
+    "awayTeam": "AEK Athens",
+    "saat": "20:00",
+    "tournament": "Stoiximan Super League",
+    "category": "Greece",
+    "dropPercentage": 16.666666666667,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 6.25,
+      "X": 4.33,
+      "2": 1.45
+    },
+    "initialOdds": {
+      "1": 7.5,
+      "X": 4.5,
+      "2": 1.35
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "SC Vianense",
+    "awayTeam": "CD Mafra",
+    "saat": "17:00",
+    "tournament": "Taça de Portugal",
+    "category": "Portugal",
+    "dropPercentage": 15.51724137931,
+    "droppingChoice": "2",
+    "currentOdds": {
+      "1": 2.62,
+      "X": 3.1,
+      "2": 2.45
+    },
+    "initialOdds": {
+      "1": 2.2,
+      "X": 3.2,
+      "2": 2.9
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "PSV Eindhoven",
+    "awayTeam": "Vitesse",
+    "saat": "23:00",
+    "tournament": "KNVB beker",
+    "category": "Netherlands",
+    "dropPercentage": 15.384615384615,
+    "droppingChoice": "X",
+    "currentOdds": {
+      "1": 1.06,
+      "X": 11.0,
+      "2": 23.0
+    },
+    "initialOdds": {
+      "1": 1.04,
+      "X": 13.0,
+      "2": 23.0
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Paris Saint-Germain",
+    "awayTeam": "Juventus",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 14.302258251303,
+    "droppingChoice": "1",
+    "currentOdds": {
+      "1": 1.48,
+      "X": 4.75,
+      "2": 6.0
+    },
+    "initialOdds": {
+      "1": 1.73,
+      "X": 3.75,
+      "2": 3.75
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Inter",
+    "awayTeam": "Arsenal",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 13.176320814768,
+    "droppingChoice": "2",
+    "currentOdds": {
+      "1": 7.0,
+      "X": 5.75,
+      "2": 1.36
+    },
+    "initialOdds": {
+      "1": 4.2,
+      "X": 4.5,
+      "2": 1.57
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "Oud-Heverlee Leuven",
+    "awayTeam": "Chelsea FC",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 11.764705882353,
+    "droppingChoice": "X",
+    "currentOdds": {
+      "1": 41.0,
+      "X": 15.0,
+      "2": 1.04
+    },
+    "initialOdds": {
+      "1": 41.0,
+      "X": 17.0,
+      "2": 1.03
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "LD Alajuelense",
+    "awayTeam": "CS Cartaginés",
+    "saat": "05:00",
+    "tournament": "Primera División, Apertura, Playoffs",
+    "category": "Costa Rica",
+    "dropPercentage": 11.290322580645,
+    "droppingChoice": "X",
+    "currentOdds": {
+      "1": 2.1,
+      "X": 2.75,
+      "2": 3.7
+    },
+    "initialOdds": {
+      "1": 2.15,
+      "X": 3.1,
+      "2": 3.1
+    }
+  },
+  {
+    "categoryKey": "oran-dusen-maclar",
+    "homeTeam": "AS Roma",
+    "awayTeam": "Real Madrid",
+    "saat": "23:00",
+    "tournament": "UEFA Champions League, Women",
+    "category": "Europe",
+    "dropPercentage": 7.8378378378378,
+    "droppingChoice": "2",
+    "currentOdds": {
+      "1": 8.0,
+      "X": 4.75,
+      "2": 1.36
+    },
+    "initialOdds": {
+      "1": 5.25,
+      "X": 4.0,
+      "2": 1.48
     }
   }
 ]

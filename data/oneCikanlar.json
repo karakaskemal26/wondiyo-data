@@ -1,143 +1,281 @@
 {
-  "tarih": "15.12.2026",
+  "tarih": "16.12.2026",
   "surpriz": {
-    "alti": [],
+    "alti": [
+      {
+        "kod": "CrJfxEh4",
+        "saat": "23:45",
+        "ev": "Sporting CP",
+        "dep": "Atletico",
+        "lig": "PORTUGAL Taça de Portugal",
+        "oran": 5.5,
+        "acilis": [
+          1.04,
+          13.0,
+          34.0
+        ],
+        "eslesme": 14,
+        "gorulme": 3,
+        "ornek": [
+          {
+            "tarih": "2024-11-22",
+            "lig": "PORTUGAL TAÇA DE PORTUGAL",
+            "ev": "Sporting",
+            "dep": "Amarante",
+            "iy": "4 - 0",
+            "ms": "6-0",
+            "iyms": "1/1"
+          },
+          {
+            "tarih": "2021-03-19",
+            "lig": "RUSSIA PREMIER LEAGUE",
+            "ev": "Sochi",
+            "dep": "Tambov",
+            "iy": "1 - 0",
+            "ms": "5-0",
+            "iyms": "1/1"
+          },
+          {
+            "tarih": "2020-02-16",
+            "lig": "Eredivisie",
+            "ev": "Ajax",
+            "dep": "Waalwijk",
+            "iy": "1-0",
+            "ms": "3-0",
+            "iyms": "1/1"
+          },
+          {
+            "tarih": "2016-03-24",
+            "lig": "ASIA WORLD CUP",
+            "ev": "Australia",
+            "dep": "Tajikistan",
+            "iy": "2 - 0",
+            "ms": "7-0",
+            "iyms": "1/1"
+          },
+          {
+            "tarih": "2010-10-08",
+            "lig": "EUROPE EURO",
+            "ev": "Slovenia",
+            "dep": "Faroe Islands",
+            "iy": "2 - 0",
+            "ms": "5-1",
+            "iyms": "1/1"
+          }
+        ],
+        "goster": {
+          "ev": "Sporting CP",
+          "dep": "Atletico",
+          "lig": "Portekiz · Taça de Portugal",
+          "bayrak": "🇵🇹"
+        }
+      }
+    ],
     "iyms": [
       {
-        "kod": "xSBX8TgK",
-        "saat": "22:45",
-        "ev": "Peterborough United",
-        "dep": "Notts County FC",
-        "lig": "ENGLAND League One",
-        "iyms": "1/0",
-        "eslesme": 102,
-        "gorulme": 6,
+        "kod": "4ERMwjX1",
+        "saat": "17:00",
+        "ev": "SC Vianense",
+        "dep": "Mafra",
+        "lig": "PORTUGAL Taça de Portugal",
+        "iyms": "2/0",
+        "eslesme": 130,
+        "gorulme": 9,
         "acilis": [
-          2.1,
-          3.5,
-          3.0
+          2.2,
+          3.2,
+          2.9
         ],
         "oran": 13.0,
         "ornek": [
           {
-            "tarih": "2024-11-30",
-            "lig": "HUNGARY OTP BANK LIGA",
-            "ev": "DVTK",
-            "dep": "Debrecen",
-            "iy": "2 - 0",
-            "ms": "3-1",
-            "iyms": "1/1"
-          },
-          {
-            "tarih": "2024-11-17",
-            "lig": "NETHERLANDS EERSTE DIVISIE",
-            "ev": "Eindhoven",
-            "dep": "Maastricht",
-            "iy": "0 - 0",
+            "tarih": "2024-08-16",
+            "lig": "POLAND DIVISION 1",
+            "ev": "S. Wola",
+            "dep": "Chrobry Glogow",
+            "iy": "1 - 1",
             "ms": "1-1",
             "iyms": "0/0"
           },
           {
-            "tarih": "2023-10-01",
-            "lig": "FINLAND YKKONEN",
-            "ev": "KaPa",
-            "dep": "SalPa",
-            "iy": "1 - 0",
-            "ms": "1-1",
-            "iyms": "1/0"
+            "tarih": "2024-05-26",
+            "lig": "POLAND DIVISION 1",
+            "ev": "Arka",
+            "dep": "Katowice",
+            "iy": "0 - 1",
+            "ms": "0-1",
+            "iyms": "2/2"
           },
           {
-            "tarih": "2021-02-14",
-            "lig": "AUSTRIA TIPICO BUNDESLIGA",
-            "ev": "Ried",
-            "dep": "St. Polten",
-            "iy": "1 - 0",
-            "ms": "1-1",
-            "iyms": "1/0"
+            "tarih": "2023-07-13",
+            "lig": "EUROPE EUROPA CONFERENCE LEAGUE",
+            "ev": "Zeljeznicar (Bih)",
+            "dep": "Din. Minsk (Blr)",
+            "iy": "0 - 1",
+            "ms": "2-2",
+            "iyms": "2/0"
           },
           {
-            "tarih": "2020-08-30",
-            "lig": "USA MLS",
-            "ev": "Portland Timbers",
-            "dep": "Real Salt Lake",
-            "iy": "2 - 1",
-            "ms": "4-4",
-            "iyms": "1/0"
+            "tarih": "2023-05-14",
+            "lig": "ARGENTINA PRIMERA NACIONAL",
+            "ev": "Quilmes",
+            "dep": "Chacarita Juniors",
+            "iy": "0 - 1",
+            "ms": "1-1",
+            "iyms": "2/0"
+          },
+          {
+            "tarih": "2020-12-19",
+            "lig": "ARGENTINA PRIMERA NACIONAL",
+            "ev": "CA Estudiantes",
+            "dep": "Atletico Atlanta",
+            "iy": "0 - 1",
+            "ms": "3-3",
+            "iyms": "2/0"
           }
         ],
         "goster": {
-          "ev": "Peterborough United",
-          "dep": "Notts County FC",
-          "lig": "İngiltere · League One",
-          "bayrak": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+          "ev": "SC Vianense",
+          "dep": "Mafra",
+          "lig": "Portekiz · Taça de Portugal",
+          "bayrak": "🇵🇹"
         }
       },
       {
-        "kod": "lSnDglN5",
-        "saat": "22:45",
-        "ev": "Colchester United",
-        "dep": "Port Vale",
-        "lig": "ENGLAND League Two",
-        "iyms": "2/0",
-        "eslesme": 20,
+        "kod": "0xw6iXJk",
+        "saat": "22:00",
+        "ev": "Jagiellonia Białystok",
+        "dep": "Pogoń Stettin",
+        "lig": "POLEN Ekstraklasa",
+        "iyms": "1/0",
+        "eslesme": 21,
         "gorulme": 2,
         "acilis": [
-          2.8,
-          3.25,
-          2.3
+          1.91,
+          3.6,
+          3.5
         ],
         "oran": 13.0,
         "ornek": [
           {
-            "tarih": "2023-07-22",
-            "lig": "POLAND DIVISION 1",
-            "ev": "Chrobry Glogow",
-            "dep": "Lechia",
-            "iy": "1 - 2",
-            "ms": "2-4",
-            "iyms": "2/2"
+            "tarih": "2025-10-04",
+            "lig": "League One",
+            "ev": "Wycombe",
+            "dep": "Barnsley",
+            "iy": "0-1",
+            "ms": "2-2",
+            "iyms": "2/0"
           },
           {
-            "tarih": "2023-05-22",
-            "lig": "ROMANIA LIGA 1",
-            "ev": "FC Rapid Bucuresti",
-            "dep": "Univ. Craiova",
-            "iy": "1 - 1",
-            "ms": "2-3",
-            "iyms": "0/2"
-          },
-          {
-            "tarih": "2022-09-10",
-            "lig": "SWEDEN SUPERETTAN",
-            "ev": "Östersund",
-            "dep": "Örebro",
-            "iy": "1 - 0",
-            "ms": "2-0",
+            "tarih": "2024-06-16",
+            "lig": "NORWAY OBOS",
+            "ev": "Levanger",
+            "dep": "Aalesund",
+            "iy": "3 - 0",
+            "ms": "4-0",
             "iyms": "1/1"
           },
           {
-            "tarih": "2021-08-08",
-            "lig": "RUSSIA PREMIER LEAGUE",
-            "ev": "Khimki",
-            "dep": "FK Rostov",
+            "tarih": "2024-05-27",
+            "lig": "NORWAY OBOS",
+            "ev": "Stabaek",
+            "dep": "Egersund",
+            "iy": "3 - 0",
+            "ms": "4-5",
+            "iyms": "1/2"
+          },
+          {
+            "tarih": "2024-03-03",
+            "lig": "USA MLS",
+            "ev": "Portland Timbers",
+            "dep": "DC United",
+            "iy": "1 - 0",
+            "ms": "2-2",
+            "iyms": "1/0"
+          },
+          {
+            "tarih": "2023-08-05",
+            "lig": "NORWAY OBOS",
+            "ev": "Kristiansund",
+            "dep": "Start",
+            "iy": "1 - 0",
+            "ms": "1-1",
+            "iyms": "1/0"
+          }
+        ],
+        "goster": {
+          "ev": "Jagiellonia Białystok",
+          "dep": "Pogoń Stettin",
+          "lig": "Polonya · Ekstraklasa",
+          "bayrak": "🇵🇱"
+        }
+      },
+      {
+        "kod": "zymaUkKc",
+        "saat": "23:00",
+        "ev": "FC Liverpool",
+        "dep": "AFC Bournemouth",
+        "lig": "ENGLAND EFL Cup",
+        "iyms": "2/0",
+        "eslesme": 30,
+        "gorulme": 4,
+        "acilis": [
+          1.53,
+          4.0,
+          5.5
+        ],
+        "oran": 15.0,
+        "ornek": [
+          {
+            "tarih": "2025-09-27",
+            "lig": "Premiership",
+            "ev": "St Mirren",
+            "dep": "Dundee",
+            "iy": "1-0",
+            "ms": "1-0",
+            "iyms": "1/1"
+          },
+          {
+            "tarih": "2024-11-30",
+            "lig": "POLAND DIVISION 1",
+            "ev": "Wisla",
+            "dep": "LKS Lodz",
+            "iy": "0 - 1",
+            "ms": "2-1",
+            "iyms": "2/1"
+          },
+          {
+            "tarih": "2024-09-22",
+            "lig": "SWEDEN SUPERETTAN",
+            "ev": "Trelleborg",
+            "dep": "Skövde",
             "iy": "0 - 1",
             "ms": "1-1",
             "iyms": "2/0"
           },
           {
-            "tarih": "2020-08-30",
-            "lig": "CHILE PRIMERA DIVISION",
-            "ev": "Palestino",
-            "dep": "U. De Chile",
+            "tarih": "2021-08-19",
+            "lig": "EUROPE EUROPA CONFERENCE LEAGUE",
+            "ev": "LASK (Aut)",
+            "dep": "St. Johnstone (Sco)",
             "iy": "0 - 1",
-            "ms": "2-2",
+            "ms": "1-1",
+            "iyms": "2/0"
+          },
+          {
+            "tarih": "2011-06-22",
+            "lig": "NORWAY NM CUP",
+            "ev": "Brann",
+            "dep": "Sogndal",
+            "iy": "0 - 1",
+            "ms": "1-1",
             "iyms": "2/0"
           }
         ],
         "goster": {
-          "ev": "Colchester United",
-          "dep": "Port Vale",
-          "lig": "İngiltere · League Two",
+          "ev": "FC Liverpool",
+          "dep": "AFC Bournemouth",
+          "lig": "İngiltere · EFL Cup",
           "bayrak": "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
         }
       }
